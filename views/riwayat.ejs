@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Caption - Caption UMKM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f4ed] text-[#25231e] min-h-screen">
+
+    <nav class="flex justify-between items-center px-6 md:px-16 py-5 border-b border-[#ded8ca]">
+        <a href="/" class="text-xl font-bold">
+            Caption<span class="text-[#b36a43]">UMKM.</span>
+        </a>
+
+        <a href="/" class="text-sm hover:text-[#b36a43]">
+            Beranda
+        </a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <p class="text-sm uppercase tracking-[0.2em] text-[#b36a43] mb-3">
+            Creative Tool / 005
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
+
+            <div>
+                <h1 class="text-3xl font-bold mb-2">
+                    Riwayat Caption
+                </h1>
+
+                <p class="text-[#777166]">
+                    Lihat kembali caption yang pernah kamu buat.
+                </p>
+            </div>
+
+            <a href="/caption/form"
+               class="text-center bg-[#b36a43] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#965333]">
+                + Buat Caption Lagi
+            </a>
+
+        </div>
+
+        <% if (riwayat.length === 0) { %>
+
+            <section class="bg-white border border-[#e5dfd2] rounded-xl p-10 text-center">
+
+                <div class="text-4xl mb-4">✎</div>
+
+                <h2 class="text-xl font-bold mb-3">
+                    Belum Ada Riwayat Caption
+                </h2>
+
+                <p class="text-[#777166] mb-6">
+                    Kamu belum membuat caption.
+                    Mulai buat caption pertamamu sekarang.
+                </p>
+
+                <a href="/caption/form"
+                   class="inline-block bg-[#b36a43] text-white px-6 py-3 rounded-lg font-semibold">
+                    Buat Caption
+                </a>
+
+            </section>
+
+        <% } else { %>
+
+            <div class="space-y-5">
+
+                <% riwayat.slice().reverse().forEach((item) => { %>
+
+                    <article class="bg-white border border-[#e5dfd2] rounded-xl p-6">
+
+                        <div class="flex flex-col sm:flex-row justify-between gap-3 mb-4">
+
+                            <div>
+                                <h2 class="text-lg font-bold">
+                                    <%= item.namaProduk %>
+                                </h2>
+
+                                <p class="text-xs text-[#888174] mt-1">
+                                    <%= item.tanggal %>
+                                </p>
+                            </div>
+
+                            <span class="text-xs bg-[#f7f4ed] text-[#b36a43] px-3 py-2 rounded-full h-fit">
+                                <%= item.gayaBahasa %>
+                            </span>
+
+                        </div>
+
+                        <p class="text-sm text-[#777166] leading-relaxed whitespace-pre-line">
+                            <%= item.hasilCaption %>
+                        </p>
+
+                        <div class="border-t border-[#e5dfd2] mt-5 pt-4">
+
+                            <a href="/caption/hasil/<%= item.id %>"
+                               class="text-sm font-semibold text-[#b36a43] hover:underline">
+                                Lihat Hasil Caption →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <footer class="text-center border-t border-[#ded8ca] py-6 text-sm text-[#888174]">
+        © 2026 Caption UMKM
+    </footer>
+
+</body>
+</html>
