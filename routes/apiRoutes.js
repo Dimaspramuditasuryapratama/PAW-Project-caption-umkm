@@ -3,15 +3,16 @@ const express = require('express');
 const router = express.Router();
 
 const statusController = require('../controllers/statusController');
-const produkController = require('../controllers/produkController');
+const apiProdukController = require('../controllers/apiProdukController');
 
-// API status aplikasi
+// API Status
 router.get('/status', statusController.getStatus);
 
-// API seluruh produk
-router.get('/produk', produkController.getProduk);
-
-// API detail produk berdasarkan ID
-router.get('/produk/:id', produkController.getProdukById);
+// API Produk - CRUD
+router.get('/produk', apiProdukController.getProduk);
+router.get('/produk/:id', apiProdukController.getProdukById);
+router.post('/produk', apiProdukController.tambahProduk);
+router.put('/produk/:id', apiProdukController.updateProduk);
+router.delete('/produk/:id', apiProdukController.hapusProduk);
 
 module.exports = router;

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f4ed] text-[#28251f] min-h-screen">
+
+    <div class="max-w-3xl mx-auto px-6 py-10">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#e9e1cf] overflow-hidden">
+            <img src="<%= produk.gambar %>"
+                 alt="<%= produk.nama %>"
+                 class="w-full h-72 object-cover"
+                 onerror="this.src='https://placehold.co/800x400?text=Produk'">
+
+            <div class="p-8">
+                <p class="text-[#a65c35] font-semibold"><%= produk.varian %></p>
+                <h1 class="text-3xl font-bold mt-2"><%= produk.nama %></h1>
+                <p class="text-gray-600 mt-4"><%= produk.deskripsi %></p>
+
+                <div class="mt-6 space-y-3">
+                    <p>Harga: <strong>Rp <%= Number(produk.harga).toLocaleString('id-ID') %></strong></p>
+                    <p>Berat: <strong><%= produk.berat %></strong></p>
+                    <p>Stok: <strong><%= produk.stok %></strong></p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mt-8">
+                    <a href="/produk/<%= produk.id %>/edit"
+                       class="bg-[#a65c35] text-white px-5 py-3 rounded-lg">
+                        Edit Produk
+                    </a>
+                    <a href="/produk" class="bg-gray-200 px-5 py-3 rounded-lg">
+                        Kembali
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

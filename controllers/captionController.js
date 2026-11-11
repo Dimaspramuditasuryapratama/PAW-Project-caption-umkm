@@ -1,40 +1,69 @@
 
 const captionModel = require('../models/captionModel');
 
-const buatCaption = (req, res) => {
-    const { namaProduk, keunggulan, gayaBahasa } = req.body;
+const buatCaption = async (req, res) => {
+    try {
+        const { namaProduk, keunggulan } = req.body || {};
 
-    if (!namaProduk || !keunggulan || !gayaBahasa) {
-        return res.status(400).send('Semua informasi produk harus diisi.');
+        // Normalisasi nilai gaya bahasa
+        const gayaBahasa = String(req.body?.gayaBahasa || '')
+            .trim()
+            .toLowerCase();
+
+        console.log('Gaya bahasa diterima:', JSON.stringify(gayaBahasa));
+
+        if (!namaProduk || !keunggulan || !gayaBahasa) {
+            return res.status(400).send('Semua informasi produk harus diisi.');
+        }
+
+        const gayaValid = ['menarik', 'formal', 'santai'];
+
+        if (!gayaValid.includes(gayaBahasa)) {
+            return res.status(400).send(
+                `Gaya bahasa tidak valid: ${gayaBahasa}`
+            );
+        }
+
+        const hasil = await captionModel.buatCaption({
+            namaProduk: namaProduk.trim(),
+            keunggulan: keunggulan.trim(),
+            gayaBahasa
+        });
+
+        res.redirect(`/caption/hasil/${hasil.id}`);
+
+    } catch (error) {
+        console.error('Gagal membuat caption:', error);
+        res.status(500).send('Terjadi kesalahan saat membuat caption.');
     }
-
-    const hasil = captionModel.buatCaption({
-        namaProduk,
-        keunggulan,
-        gayaBahasa
-    });
-
-    res.redirect(`/caption/hasil/${hasil.id}`);
 };
 
-const hasilCaption = (req, res) => {
-    const hasil = captionModel.getCaptionById(req.params.id);
+const hasilCaption = async (req, res) => {
+    try {
+        const hasil = await captionModel.getCaptionById(req.params.id);
 
-    if (!hasil) {
-        return res.status(404).send('Hasil caption tidak ditemukan.');
+        if (!hasil) {
+            return res.status(404).send('Hasil caption tidak ditemukan.');
+        }
+
+        res.render('hasil-caption', { caption: hasil });
+
+    } catch (error) {
+        console.error('Gagal mengambil hasil caption:', error);
+        res.status(500).send('Terjadi kesalahan saat mengambil hasil caption.');
     }
-
-    res.render('hasil-caption', {
-        caption: hasil
-    });
 };
 
-const riwayatCaption = (req, res) => {
-    const riwayat = captionModel.getAllCaption();
+const riwayatCaption = async (req, res) => {
+    try {
+        const riwayat = await captionModel.getAllCaption();
 
-    res.render('riwayat', {
-        riwayat: riwayat
-    });
+        res.render('riwayat', { riwayat });
+
+    } catch (error) {
+        console.error('Gagal mengambil riwayat caption:', error);
+        res.status(500).send('Terjadi kesalahan saat mengambil riwayat caption.');
+    }
 };
 
 module.exports = {

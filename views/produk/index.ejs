@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Produk - Caption Keripik Tempe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f4ed] text-[#28251f] min-h-screen">
+
+    <div class="max-w-6xl mx-auto px-6 py-10">
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+            <div>
+                <p class="text-sm text-[#a65c35] font-semibold">MANAJEMEN PRODUK</p>
+                <h1 class="text-3xl font-bold mt-2">Produk Keripik Tempe</h1>
+                <p class="text-gray-600 mt-2">Kelola seluruh varian produk tokomu.</p>
+            </div>
+
+            <a href="/produk/tambah"
+               class="bg-[#a65c35] text-white px-5 py-3 rounded-xl hover:bg-[#914a2b]">
+                + Tambah Produk
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% produk.forEach(item => { %>
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-[#e9e1cf]">
+                    
+                    <img src="<%= item.gambar %>"
+                        alt="<%= item.nama %>"
+                        class="w-full h-52 object-contain bg-[#eee5d5] p-3"
+                        onerror="this.src='https://placehold.co/600x400?text=Produk'">
+
+                    <div class="p-5">
+                        <span class="text-sm text-[#a65c35] font-semibold">
+                            <%= item.varian %>
+                        </span>
+
+                        <h2 class="text-xl font-bold mt-2"><%= item.nama %></h2>
+                        <p class="text-gray-600 text-sm mt-2"><%= item.deskripsi %></p>
+
+                        <div class="mt-4 space-y-1">
+                            <p>Harga: <strong>Rp <%= Number(item.harga).toLocaleString('id-ID') %></strong></p>
+                            <p>Berat: <%= item.berat %></p>
+                            <p>Stok: <%= item.stok %></p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <a href="/produk/<%= item.id %>"
+                               class="bg-gray-700 text-white px-3 py-2 rounded-lg text-sm">
+                                Detail
+                            </a>
+
+                            <a href="/produk/<%= item.id %>/edit"
+                               class="bg-[#a65c35] text-white px-3 py-2 rounded-lg text-sm">
+                                Edit
+                            </a>
+
+                            <form action="/produk/<%= item.id %>/hapus"
+                                  method="POST"
+                                  onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                <button type="submit"
+                                        class="bg-red-600 text-white px-3 py-2 rounded-lg text-sm">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+        <% if (produk.length === 0) { %>
+            <p class="text-center text-gray-500 mt-10">Belum ada produk.</p>
+        <% } %>
+
+        <div class="mt-10">
+            <a href="/" class="text-[#a65c35] font-semibold">← Kembali ke Beranda</a>
+        </div>
+    </div>
+
+</body>
+</html>
