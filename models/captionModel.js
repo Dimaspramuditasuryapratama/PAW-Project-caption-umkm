@@ -1,32 +1,15 @@
 
 const pool = require('../config/db');
 
+// CREATE: Menyimpan hasil caption dari Gemini
 const buatCaption = async (data) => {
-    const { namaProduk, keunggulan, gayaBahasa } = data;
-
-    let caption = '';
-
-    if (gayaBahasa === 'menarik') {
-        caption = `🔥 ${namaProduk} hadir untuk menemani waktu santaimu!
-
-${keunggulan}.
-
-Rasanya yang lezat bikin kamu ingin ngemil lagi dan lagi. Yuk, pesan sekarang dan nikmati kelezatannya! 🛒`;
-    } else if (gayaBahasa === 'formal') {
-        caption = `Nikmati ${namaProduk}, camilan berkualitas dengan cita rasa istimewa.
-
-${keunggulan}.
-
-Kami menghadirkan produk dengan kualitas terbaik untuk menemani waktu Anda. Segera dapatkan dan rasakan kelezatannya.`;
-    } else if (gayaBahasa === 'santai') {
-        caption = `Lagi pengin ngemil? Cobain ${namaProduk} yuk! 😍
-
-${keunggulan}.
-
-Cocok banget buat nemenin waktu santai. Sekali coba, dijamin pengin lagi! Yuk, jangan sampai kehabisan!`;
-    } else {
-        throw new Error('Gaya bahasa tidak valid.');
-    }
+    const {
+        produkId,
+        namaProduk,
+        keunggulan,
+        gayaBahasa,
+        hasilCaption
+    } = data;
 
     const query = `
         INSERT INTO riwayat_caption
@@ -43,17 +26,19 @@ Cocok banget buat nemenin waktu santai. Sekali coba, dijamin pengin lagi! Yuk, j
     `;
 
     const values = [
-        data.produkId || null,
+        produkId || null,
         namaProduk,
         keunggulan,
         gayaBahasa,
-        caption
+        hasilCaption
     ];
 
     const result = await pool.query(query, values);
+
     return result.rows[0];
 };
 
+// READ: Mengambil seluruh riwayat caption
 const getAllCaption = async () => {
     const query = `
         SELECT
@@ -69,9 +54,11 @@ const getAllCaption = async () => {
     `;
 
     const result = await pool.query(query);
+
     return result.rows;
 };
 
+// READ: Mengambil caption berdasarkan ID
 const getCaptionById = async (id) => {
     const query = `
         SELECT
@@ -87,7 +74,8 @@ const getCaptionById = async (id) => {
     `;
 
     const result = await pool.query(query, [id]);
-    return result.rows[0];
+
+    return result.rows[0] || null;
 };
 
 module.exports = {
