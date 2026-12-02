@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Berhasil - Caption Keripik Tempe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f4ed] min-h-screen flex items-center justify-center p-5">
+
+    <div class="bg-white rounded-2xl shadow-lg p-8 max-w-lg w-full text-center">
+
+        <div class="text-6xl mb-5">🎉</div>
+
+        <h1 class="text-3xl font-bold text-[#914a2b] mb-3">
+            Selamat, Premium Aktif!
+        </h1>
+
+        <p class="text-gray-600 mb-6">
+            Halo <strong><%= nama %></strong>, paket Premium kamu
+            berhasil diaktifkan melalui simulasi pembayaran.
+        </p>
+
+        <div class="bg-[#f7f4ed] rounded-xl p-5 text-left mb-6">
+
+            <div class="flex justify-between mb-3">
+                <span>Paket</span>
+                <strong>Premium</strong>
+            </div>
+
+            <div class="flex justify-between mb-3">
+                <span>Kuota</span>
+                <strong>100 caption/bulan</strong>
+            </div>
+
+            <div class="flex justify-between mb-3">
+                <span>Harga</span>
+                <strong>Rp30.000</strong>
+            </div>
+
+            <div class="flex justify-between">
+                <span>Berakhir pada</span>
+                <strong>
+                    <%= new Date(tanggalBerakhir).toLocaleDateString('id-ID') %>
+                </strong>
+            </div>
+
+        </div>
+
+        <a href="/"
+           class="block w-full bg-[#a65c35] hover:bg-[#914a2b]
+           text-white font-bold py-3 rounded-xl">
+            Kembali ke Beranda
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -3,14 +3,29 @@ const express = require('express');
 const router = express.Router();
 
 const captionController = require('../controllers/captionController');
+const { requireLogin } = require('../middlewares/authMiddleware');
+const { checkQuota } = require('../middlewares/quotaMiddleware');
 
-// Proses pembuatan caption
-router.post('/buat', captionController.buatCaption);
+// Membuat caption: wajib login dan memiliki kuota
+router.post(
+    '/buat',
+    requireLogin,
+    checkQuota,
+    captionController.buatCaption
+);
 
-// Menampilkan hasil caption
-router.get('/hasil/:id', captionController.hasilCaption);
+// Melihat hasil caption
+router.get(
+    '/hasil/:id',
+    requireLogin,
+    captionController.hasilCaption
+);
 
-// Menampilkan riwayat caption
-router.get('/riwayat', captionController.riwayatCaption);
+// Melihat riwayat caption
+router.get(
+    '/riwayat',
+    requireLogin,
+    captionController.riwayatCaption
+);
 
 module.exports = router;

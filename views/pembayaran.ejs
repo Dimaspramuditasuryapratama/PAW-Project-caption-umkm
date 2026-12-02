@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pembayaran Premium - Caption Keripik Tempe</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f4ed] min-h-screen text-[#493323]">
+
+    <nav class="bg-white shadow-sm px-8 py-5">
+        <h1 class="font-bold text-xl text-[#914a2b]">
+            Caption Keripik Tempe
+        </h1>
+    </nav>
+
+    <main class="max-w-xl mx-auto px-5 py-12">
+
+        <div class="bg-white rounded-2xl shadow-md p-8">
+
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-3">
+                    Pembayaran Premium
+                </h2>
+
+                <p class="text-gray-500">
+                    Halo, <%= nama %>!
+                </p>
+            </div>
+
+            <div class="bg-[#f7f4ed] rounded-xl p-5 mb-6">
+                <div class="flex justify-between mb-4">
+                    <span>Paket</span>
+                    <strong>Premium</strong>
+                </div>
+
+                <div class="flex justify-between mb-4">
+                    <span>Kuota</span>
+                    <strong>100 caption</strong>
+                </div>
+
+                <div class="flex justify-between mb-4">
+                    <span>Masa aktif</span>
+                    <strong>1 bulan</strong>
+                </div>
+
+                <div class="border-t border-gray-300 pt-4 flex justify-between">
+                    <strong>Total pembayaran</strong>
+                    <strong class="text-[#914a2b] text-xl">
+                        Rp<%= harga.toLocaleString('id-ID') %>
+                    </strong>
+                </div>
+            </div>
+
+            <div class="border border-dashed border-[#b36a43]
+                rounded-xl p-5 text-center mb-6">
+
+                <div class="text-4xl mb-3">🧾</div>
+
+                <h3 class="font-bold mb-2">
+                    Simulasi Pembayaran
+                </h3>
+
+                <p class="text-sm text-gray-600">
+                    Ini merupakan demonstrasi pembayaran.
+                    Tidak ada uang sungguhan yang ditransfer.
+                </p>
+            </div>
+
+            <form action="/subscription/konfirmasi" method="POST">
+
+                <button
+                    type="submit"
+                    class="w-full bg-[#a65c35] hover:bg-[#914a2b]
+                    text-white font-bold py-3 rounded-xl">
+                    Konfirmasi Pembayaran
+                </button>
+
+            </form>
+
+            <a href="/subscription/upgrade"
+               class="block text-center mt-5 text-[#914a2b]
+               font-semibold hover:underline">
+                Kembali ke Upgrade
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

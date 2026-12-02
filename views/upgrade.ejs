@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upgrade Premium - Caption Keripik Tempe</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f4ed] min-h-screen text-[#493323]">
+
+    <nav class="bg-white shadow-sm px-8 py-5 flex justify-between items-center">
+        <h1 class="font-bold text-xl text-[#914a2b]">
+            Caption Keripik Tempe
+        </h1>
+
+        <a href="/subscription"
+           class="text-[#914a2b] font-semibold hover:underline">
+            Kembali
+        </a>
+    </nav>
+
+    <main class="max-w-xl mx-auto px-5 py-12">
+
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold mb-3">
+                Upgrade ke Premium
+            </h2>
+
+            <p class="text-gray-600">
+                Nikmati kuota pembuatan caption yang lebih banyak.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-8">
+
+            <div class="text-center border-b pb-6 mb-6">
+                <span class="bg-[#f4e5d9] text-[#914a2b]
+                    px-4 py-1 rounded-full text-sm font-semibold">
+                    PAKET PREMIUM
+                </span>
+
+                <h3 class="text-4xl font-bold mt-5">
+                    Rp30.000
+                </h3>
+
+                <p class="text-gray-500">per bulan</p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+                <div class="flex justify-between">
+                    <span>Nama pengguna</span>
+                    <strong><%= nama %></strong>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Kuota caption</span>
+                    <strong>100 caption</strong>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Masa aktif</span>
+                    <strong>1 bulan</strong>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Harga</span>
+                    <strong>Rp30.000</strong>
+                </div>
+            </div>
+
+            <div class="bg-[#f7f4ed] rounded-xl p-4 mb-6">
+                <p class="font-semibold mb-2">
+                    Informasi pembayaran
+                </p>
+
+                <p class="text-sm text-gray-600">
+                    Pembayaran pada tahap ini hanya berupa simulasi.
+                    Tidak ada uang sungguhan yang dipotong.
+                </p>
+            </div>
+
+            <form action="/subscription/bayar" method="POST">
+                <button
+                    type="submit"
+                    class="w-full bg-[#a65c35] hover:bg-[#914a2b]
+                    text-white font-bold py-3 rounded-xl transition">
+                    Lanjutkan Pembayaran
+                </button>
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

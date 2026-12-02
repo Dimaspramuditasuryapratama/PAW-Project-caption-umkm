@@ -4,192 +4,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caption UMKM - Beranda</title>
+    <title>Caption Keripik Tempe</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        
-body {
-    font-family: Arial, sans-serif;
-    background: #f7f4ed;
-    color: #28251f;
-}
+        body {
+            background-color: #f7f4ed;
+        }
 
-.hero-bg {
-    background:
-        radial-gradient(circle at 5% 10%, #eee5d5 0, transparent 25%),
-        linear-gradient(135deg, #faf8f2, #f1eadc);
-}
+        .quota-progress {
+            width: 100%;
+            height: 12px;
+            border: none;
+            border-radius: 9999px;
+            overflow: hidden;
+            appearance: none;
+            background-color: #eee5d5;
+        }
 
-.blue-button {
-    background: linear-gradient(135deg, #bd7950, #a65c35);
-    transition: 0.3s ease;
-}
+        .quota-progress::-webkit-progress-bar {
+            background-color: #eee5d5;
+            border-radius: 9999px;
+        }
 
-.blue-button:hover {
-    background: #914a2b;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px #a65c3544;
-}
+        .quota-progress::-webkit-progress-value {
+            background-color: #a65c35;
+            border-radius: 9999px;
+        }
 
-.feature-card {
-    transition: 0.3s ease;
-}
-
-.feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px #8b684018;
-}
-
+        .quota-progress::-moz-progress-bar {
+            background-color: #a65c35;
+            border-radius: 9999px;
+        }
     </style>
 </head>
 
-<body>
+<body class="text-slate-800">
 
-    <!-- HEADER -->
-    <header class="bg-white/90 border-b border-blue-100">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-            <a href="/" class="flex items-center gap-3">
-                <span class="text-4xl">🏪</span>
-                <h1 class="text-2xl md:text-3xl font-bold">
-                    Caption <span class="text-blue-600">Keripik Tempe</span>
-                </h1>
+            <a href="/" class="text-xl font-bold text-[#914a2b]">
+                Caption Keripik Tempe
             </a>
 
-            <nav class="flex items-center gap-6 font-semibold text-sm md:text-base">
-                <a href="/" class="text-blue-600"></a>
+            <div class="flex items-center gap-6 text-sm font-medium">
+
                 <a href="/caption/riwayat"
-                   class="text-slate-700 hover:text-blue-600">
-                    ◷ Riwayat Caption
+                   class="hover:text-[#a65c35]">
+                    Riwayat Caption
                 </a>
-                <a href="/produk"
-                class="px-4 py-2 rounded-lg text-[#914a2b] hover:bg-[#eee5d5] font-semibold">
-                    Manajemen Produk
+
+                <a href="/subscription"
+                   class="hover:text-[#a65c35]">
+                    Subscription
                 </a>
-            </nav>
 
-        </div>
-    </header>
+                <% if (user) { %>
 
-    <!-- HERO SECTION -->
-    <main class="hero-bg">
-
-        <section class="max-w-7xl mx-auto px-6 py-12 md:py-16">
-
-            <div class="grid md:grid-cols-2 gap-10 items-center">
-
-                <!-- HERO TEXT -->
-                <div>
-                    <span class="inline-block bg-blue-100 text-blue-700
-                                 px-5 py-2 rounded-full font-semibold mb-6">
-                        ✦ Creative Tool / Caption Keripik Tempe
+                    <span class="text-[#914a2b]">
+                        Halo, <%= user.nama %>
                     </span>
 
-                    <h2 class="text-4xl md:text-5xl font-extrabold
-                               leading-tight mb-6">
-                        Buat Caption Menarik,
-                        <span class="text-blue-600">
-                            Promosi Lebih Mudah.
-                        </span>
-                    </h2>
+                    <a href="/logout"
+                       class="bg-[#914a2b] text-white px-4 py-2 rounded-lg hover:bg-[#743b23]">
+                        Logout
+                    </a>
 
-                    <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                        Bantu promosikan produk UMKM dengan caption
-                        yang menarik. Masukkan informasi produk dan
-                        pilih gaya bahasa sesuai kebutuhan tokomu.
-                    </p>
+                <% } else { %>
+
+                    <a href="/login"
+                       class="hover:text-[#a65c35]">
+                        Login
+                    </a>
+
+                    <a href="/register"
+                       class="bg-[#914a2b] text-white px-4 py-2 rounded-lg hover:bg-[#743b23]">
+                        Daftar
+                    </a>
+
+                <% } %>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+
+            <div>
+
+                <p class="text-[#a65c35] font-semibold mb-3">
+                    Solusi Promosi Digital UMKM
+                </p>
+
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                    Buat Caption Promosi
+                    <span class="text-[#a65c35]">
+                        Keripik Tempe
+                    </span>
+                    dengan Mudah
+                </h1>
+
+                <p class="text-slate-600 leading-relaxed mb-8">
+                    Bantu usaha keripik tempe Anda membuat caption
+                    promosi yang menarik, praktis, dan sesuai dengan
+                    gaya bahasa yang diinginkan menggunakan bantuan AI.
+                </p>
+
+                <% if (user) { %>
 
                     <a href="/caption/form"
-                       class="blue-button inline-flex items-center gap-3
-                              text-white font-bold px-8 py-4 rounded-full">
-                        ✎ Buat Caption Sekarang
-                        <span>→</span>
+                       class="inline-block bg-[#914a2b] text-white px-7 py-3 rounded-lg font-semibold hover:bg-[#743b23]">
+                        Buat Caption Sekarang
                     </a>
-                </div>
 
-                <!-- HERO IMAGE -->
-                <div class="flex justify-center">
-                    <img
-                        src="/images/hero-caption-umkm.png"
-                        alt="Ilustrasi Caption UMKM dan pemasaran digital"
-                        class="w-full max-w-2xl object-contain"
-                    >
-                </div>
+                <% } else { %>
+
+                    <a href="/register"
+                       class="inline-block bg-[#914a2b] text-white px-7 py-3 rounded-lg font-semibold hover:bg-[#743b23]">
+                        Mulai Sekarang
+                    </a>
+
+                <% } %>
 
             </div>
 
-        </section>
+            <div>
+                <img
+                    src="/images/hero-caption-umkm.png"
+                    alt="Ilustrasi Caption Keripik Tempe"
+                    class="w-full rounded-2xl shadow-lg"
+                >
+            </div>
 
-        <!-- FEATURE CARDS -->
+        </div>
+
+    </section>
+
+
+    <!-- INFORMASI KUOTA -->
+    <% if (user && quotaInfo) { %>
+
+        <%
+            const persentaseKuota = quotaInfo.kuota > 0
+                ? Math.min(
+                    (quotaInfo.digunakan / quotaInfo.kuota) * 100,
+                    100
+                )
+                : 0;
+        %>
+
         <section class="max-w-7xl mx-auto px-6 pb-12">
 
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm p-8 border border-[#eee5d5]">
 
-                <div class="feature-card bg-white rounded-3xl
-                            p-7 shadow-md border border-blue-50">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full
-                                flex items-center justify-center text-3xl mb-5">
-                        ⚡
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-7">
+
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#914a2b]">
+                            Informasi Kuota Caption
+                        </h2>
+
+                        <p class="text-slate-500 mt-1">
+                            Pantau penggunaan kuota pembuatan caption Anda.
+                        </p>
                     </div>
 
-                    <h3 class="text-xl font-bold mb-3">Praktis</h3>
+                    <span class="bg-[#f7f0e7] text-[#914a2b] px-5 py-2 rounded-full font-semibold w-fit">
+                        Paket <%= quotaInfo.namaPaket %>
+                    </span>
 
-                    <p class="text-slate-600 leading-relaxed">
-                        Buat caption tanpa harus bingung menyusun
-                        kata-kata promosi dari awal.
-                    </p>
                 </div>
 
-                <div class="feature-card bg-white rounded-3xl
-                            p-7 shadow-md border border-blue-50">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full
-                                flex items-center justify-center text-3xl mb-5">
-                        ✎
+
+                <!-- KARTU KUOTA -->
+                <div class="grid md:grid-cols-3 gap-5">
+
+                    <div class="bg-[#f7f4ed] rounded-xl p-6">
+                        <p class="text-slate-500 text-sm mb-2">
+                            Total Kuota
+                        </p>
+
+                        <p class="text-3xl font-bold text-[#914a2b]">
+                            <%= quotaInfo.kuota %>
+                        </p>
                     </div>
 
-                    <h3 class="text-xl font-bold mb-3">Fleksibel</h3>
 
-                    <p class="text-slate-600 leading-relaxed">
-                        Pilih gaya bahasa yang sesuai dengan
-                        karakter produk dan tokomu.
-                    </p>
+                    <div class="bg-[#f7f4ed] rounded-xl p-6">
+                        <p class="text-slate-500 text-sm mb-2">
+                            Sudah Digunakan
+                        </p>
+
+                        <p class="text-3xl font-bold text-[#914a2b]">
+                            <%= quotaInfo.digunakan %>
+                        </p>
+                    </div>
+
+
+                    <div class="bg-[#f7f4ed] rounded-xl p-6">
+                        <p class="text-slate-500 text-sm mb-2">
+                            Sisa Kuota
+                        </p>
+
+                        <p class="text-3xl font-bold text-[#914a2b]">
+                            <%= quotaInfo.tersisa %>
+                        </p>
+                    </div>
+
                 </div>
 
-                <div class="feature-card bg-white rounded-3xl
-                            p-7 shadow-md border border-blue-50">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full
-                                flex items-center justify-center text-3xl mb-5">
-                        ◷
+
+                <!-- PROGRESS BAR -->
+                <div class="mt-7">
+
+                    <div class="flex justify-between text-sm mb-2">
+
+                        <span class="text-slate-600">
+                            Penggunaan Kuota
+                        </span>
+
+                        <span class="font-semibold text-[#914a2b]">
+                            <%= Math.round(persentaseKuota) %>%
+                        </span>
+
                     </div>
 
-                    <h3 class="text-xl font-bold mb-3">
-                        Riwayat Caption
-                    </h3>
+                    <progress
+                        class="quota-progress"
+                        max="100"
+                        value="<%= persentaseKuota %>">
+                    </progress>
 
-                    <p class="text-slate-600 leading-relaxed">
-                        Lihat kembali caption yang pernah kamu
-                        buat melalui halaman riwayat.
+                </div>
+
+
+                <!-- INFORMASI PERIODE -->
+                <div class="mt-5 flex flex-col md:flex-row justify-between gap-3">
+
+                    <p class="text-sm text-slate-500">
+                        <% if (quotaInfo.periode === 'daily') { %>
+                            Kuota akan diperbarui setiap hari.
+                        <% } else { %>
+                            Kuota diperbarui setiap periode bulanan.
+                        <% } %>
                     </p>
+
+                    <% if (quotaInfo.namaPaket === 'Free') { %>
+
+                        <a href="/subscription"
+                           class="text-[#a65c35] font-semibold hover:underline">
+                            Upgrade ke Premium →
+                        </a>
+
+                    <% } %>
+
                 </div>
 
             </div>
 
-            
-
         </section>
 
-    </main>
+    <% } %>
+
+
+    <!-- FITUR APLIKASI -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="text-center mb-10">
+
+            <h2 class="text-3xl font-bold text-[#914a2b]">
+                Fitur Aplikasi
+            </h2>
+
+            <p class="text-slate-500 mt-3">
+                Kemudahan membuat caption promosi untuk usaha Anda.
+            </p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-7">
+
+            <div class="bg-white rounded-2xl p-7 shadow-sm">
+                <h3 class="text-xl font-bold text-[#914a2b] mb-3">
+                    Praktis
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed">
+                    Buat caption promosi dengan mudah menggunakan
+                    bantuan kecerdasan buatan.
+                </p>
+            </div>
+
+
+            <div class="bg-white rounded-2xl p-7 shadow-sm">
+                <h3 class="text-xl font-bold text-[#914a2b] mb-3">
+                    Fleksibel
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed">
+                    Pilih gaya bahasa menarik, santai, atau formal
+                    sesuai kebutuhan promosi.
+                </p>
+            </div>
+
+
+            <div class="bg-white rounded-2xl p-7 shadow-sm">
+                <h3 class="text-xl font-bold text-[#914a2b] mb-3">
+                    Riwayat Caption
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed">
+                    Lihat kembali caption yang pernah dibuat
+                    kapan saja melalui halaman riwayat.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
 
     <!-- FOOTER -->
-    <footer class="bg-blue-50 border-t border-blue-100 py-6">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <p class="text-slate-600 text-sm">
-                © 2026 Caption UMKM.
-                Dibuat untuk membantu promosi usaha kecil.
-            </p>
-        </div>
+    <footer class="bg-[#914a2b] text-white text-center py-6 mt-10">
+
+        <p class="text-sm">
+            © 2026 Caption Keripik Tempe. Semua Hak Dilindungi.
+        </p>
+
     </footer>
 
 </body>

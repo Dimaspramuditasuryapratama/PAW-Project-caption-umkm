@@ -1,13 +1,15 @@
+require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 
 const logger = require('./middlewares/logger');
 
 const pageRoutes = require('./routes/pageRoutes');
 const apiRoutes = require('./routes/apiRoutes');
 const captionRoutes = require('./routes/captionRoutes');
-const produkRoutes = require('./routes/produkRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 const port = 3000;
@@ -30,6 +32,20 @@ app.use(express.json());
 // Middleware logger
 app.use(logger);
 
+// Konfigurasi session
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
+
+// Routing autentikasi
+app.use('/', authRoutes);
+
 // Routing halaman
 app.use('/', pageRoutes);
 
@@ -38,9 +54,6 @@ app.use('/api', apiRoutes);
 
 // Routing caption
 app.use('/caption', captionRoutes);
-
-// Routing produk
-app.use('/produk', produkRoutes);
 
 // Halaman tidak ditemukan
 app.use((req, res) => {

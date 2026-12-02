@@ -2,17 +2,18 @@
 const express = require('express');
 const router = express.Router();
 
-const statusController = require('../controllers/statusController');
-const apiProdukController = require('../controllers/apiProdukController');
+const pageController = require('../controllers/pageController');
 
-// API Status
-router.get('/status', statusController.getStatus);
+// Halaman utama
+router.get('/', pageController.beranda);
 
-// API Produk - CRUD
-router.get('/produk', apiProdukController.getProduk);
-router.get('/produk/:id', apiProdukController.getProdukById);
-router.post('/produk', apiProdukController.tambahProduk);
-router.put('/produk/:id', apiProdukController.updateProduk);
-router.delete('/produk/:id', apiProdukController.hapusProduk);
+// Halaman form caption
+router.get('/caption/form', pageController.formCaption);
+
+// Halaman notifikasi
+router.get('/caption/notifikasi', pageController.notifikasi);
+
+// Halaman Subscription
+router.get('/subscription', pageController.subscription);
 
 module.exports = router;

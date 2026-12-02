@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subscription - Caption Keripik Tempe</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f7f4ed] text-[#28251f] min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-[#e5dfd2] px-6 py-5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <a href="/" class="text-xl font-bold">
+                Caption <span class="text-[#b36a43]">Keripik Tempe.</span>
+            </a>
+
+            <div class="flex items-center gap-5 text-sm">
+                <a href="/" class="hover:text-[#b36a43]">
+                    Beranda
+                </a>
+
+                <% if (user) { %>
+                    <a href="/caption/riwayat" class="hover:text-[#b36a43]">
+                        Riwayat Caption
+                    </a>
+                <% } %>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+
+        <div class="text-center mb-12">
+
+            <p class="text-sm uppercase tracking-widest text-[#b36a43] mb-3">
+                Subscription
+            </p>
+
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">
+                Pilih Paket Langgananmu
+            </h1>
+
+            <p class="text-[#777166] max-w-xl mx-auto">
+                Nikmati kemudahan membuat caption promosi menggunakan
+                AI sesuai kebutuhan usaha keripik tempe kamu.
+            </p>
+
+        </div>
+
+
+        <!-- INFORMASI PAKET AKTIF -->
+        <% if (user && quotaInfo) { %>
+
+            <section class="bg-white border border-[#e5dfd2]
+                            rounded-2xl p-6 mb-10 shadow-sm">
+
+                <div class="flex flex-col md:flex-row
+                            md:justify-between md:items-center gap-4">
+
+                    <div>
+                        <p class="text-sm text-[#777166] mb-2">
+                            Paket yang sedang kamu gunakan
+                        </p>
+
+                        <h2 class="text-2xl font-bold text-[#914a2b]">
+                            <%= quotaInfo.namaPaket %>
+                        </h2>
+
+                        <p class="text-sm text-[#777166] mt-1">
+                            <%= quotaInfo.periode === 'daily'
+                                ? 'Kuota diperbarui setiap hari'
+                                : 'Kuota diperbarui setiap bulan' %>
+                        </p>
+                    </div>
+
+                    <div class="bg-[#f7f4ed] rounded-xl p-5 md:min-w-64">
+
+                        <p class="text-sm text-[#777166] mb-2">
+                            Sisa kuota caption
+                        </p>
+
+                        <p class="text-3xl font-bold text-[#914a2b]">
+                            <%= quotaInfo.tersisa %>
+                            <span class="text-base font-normal">
+                                / <%= quotaInfo.kuota %>
+                            </span>
+                        </p>
+
+                        <p class="text-xs text-[#777166] mt-2">
+                            Sudah digunakan:
+                            <%= quotaInfo.digunakan %> caption
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <% if (quotaInfo.namaPaket === 'Premium') { %>
+
+                    <div class="border-t border-[#eee5d5] mt-6 pt-5">
+
+                        <p class="text-sm text-[#777166]">
+                            Masa aktif Premium berakhir pada:
+                        </p>
+
+                        <p class="font-bold text-[#914a2b] mt-1">
+                            <%= new Date(
+                                quotaInfo.tanggalBerakhir
+                            ).toLocaleString('id-ID', {
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }) %>
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        <% } %>
+
+
+        <!-- KARTU PAKET -->
+        <div class="grid md:grid-cols-2 gap-7">
+
+
+            <!-- PAKET FREE -->
+            <section class="bg-white border border-[#e5dfd2]
+                            rounded-2xl p-8 shadow-sm">
+
+                <div class="mb-6">
+
+                    <span class="text-sm font-semibold text-[#777166]">
+                        PAKET GRATIS
+                    </span>
+
+                    <h2 class="text-2xl font-bold mt-2 mb-2">
+                        Free
+                    </h2>
+
+                    <p class="text-[#777166] text-sm">
+                        Cocok untuk pengguna yang baru memulai.
+                    </p>
+
+                </div>
+
+
+                <div class="mb-7">
+
+                    <p class="text-4xl font-bold">
+                        Rp0
+                    </p>
+
+                    <p class="text-sm text-[#777166]">
+                        Selamanya gratis
+                    </p>
+
+                </div>
+
+
+                <div class="border-t border-[#eee5d5] pt-6 mb-8">
+
+                    <p class="font-semibold mb-4">
+                        Fasilitas yang didapat:
+                    </p>
+
+                    <ul class="space-y-4 text-sm">
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            10 caption setiap hari
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Tiga pilihan gaya bahasa
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Riwayat caption
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Generator caption menggunakan AI
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <% if (quotaInfo && quotaInfo.namaPaket === 'Free') { %>
+
+                    <div class="bg-[#f7f4ed] text-[#777166]
+                                text-center py-3 rounded-lg font-semibold">
+                        Paket yang Sedang Digunakan
+                    </div>
+
+                <% } else { %>
+
+                    <div class="bg-[#f7f4ed] text-[#777166]
+                                text-center py-3 rounded-lg font-semibold">
+                        Paket Gratis
+                    </div>
+
+                <% } %>
+
+            </section>
+
+
+
+            <!-- PAKET PREMIUM -->
+            <section class="bg-white border-2 border-[#b36a43]
+                            rounded-2xl p-8 shadow-md">
+
+                <div class="mb-6">
+
+                    <span class="inline-block bg-[#f3e5d9]
+                                 text-[#914a2b] px-4 py-1
+                                 rounded-full text-xs font-bold mb-4">
+                        REKOMENDASI
+                    </span>
+
+                    <h2 class="text-2xl font-bold mb-2">
+                        Premium
+                    </h2>
+
+                    <p class="text-[#777166] text-sm">
+                        Untuk kebutuhan promosi yang lebih banyak.
+                    </p>
+
+                </div>
+
+
+                <div class="mb-7">
+
+                    <p class="text-4xl font-bold text-[#914a2b]">
+                        Rp30.000
+                    </p>
+
+                    <p class="text-sm text-[#777166]">
+                        per bulan
+                    </p>
+
+                </div>
+
+
+                <div class="border-t border-[#eee5d5] pt-6 mb-8">
+
+                    <p class="font-semibold mb-4">
+                        Semua fasilitas Free, ditambah:
+                    </p>
+
+                    <ul class="space-y-4 text-sm">
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            100 caption setiap bulan
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Tiga pilihan gaya bahasa
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Riwayat caption
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Generator caption menggunakan AI
+                        </li>
+
+                        <li class="flex gap-3">
+                            <span class="text-[#b36a43]">✓</span>
+                            Masa aktif satu bulan
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <% if (quotaInfo && quotaInfo.namaPaket === 'Premium') { %>
+
+                    <div class="block w-full bg-[#f3e5d9]
+                                text-[#914a2b] text-center py-3
+                                rounded-lg font-semibold">
+                        Premium Sedang Aktif
+                    </div>
+
+                <% } else { %>
+
+                    <a href="/subscription/upgrade"
+                       class="block w-full bg-[#b36a43] text-white
+                              text-center py-3 rounded-lg font-semibold
+                              hover:bg-[#914a2b] transition">
+
+                        Upgrade ke Premium
+
+                    </a>
+
+                <% } %>
+
+            </section>
+
+        </div>
+
+
+        <!-- INFORMASI -->
+        <div class="mt-10 bg-white border border-[#e5dfd2]
+                    rounded-xl p-5 text-center">
+
+            <p class="text-sm text-[#777166] leading-relaxed">
+                Pembayaran Premium pada aplikasi ini menggunakan
+                simulasi pembayaran untuk keperluan demonstrasi.
+                Tidak ada transaksi uang sungguhan.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-sm text-[#888174]">
+        © 2026 Caption Keripik Tempe. Semua Hak Dilindungi.
+    </footer>
+
+</body>
+</html>

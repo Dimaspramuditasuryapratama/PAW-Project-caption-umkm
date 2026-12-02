@@ -10,7 +10,10 @@ const buatCaption = async (req, res) => {
             .trim()
             .toLowerCase();
 
+        const userId = req.session.userId;
+
         console.log('Gaya bahasa diterima:', gayaBahasa);
+        console.log('Caption dibuat oleh user ID:', userId);
 
         // Validasi input
         if (
@@ -48,13 +51,19 @@ const buatCaption = async (req, res) => {
             gayaBahasa
         });
 
-        // Menyimpan hasil Gemini ke PostgreSQL
+        // Menyimpan caption beserta ID pengguna
         const hasil = await captionModel.buatCaption({
+            userId,
             namaProduk: namaProduk.trim(),
             keunggulan: keunggulan.trim(),
             gayaBahasa,
             hasilCaption
         });
+
+        // Mencatat penggunaan kuota setelah caption berhasil disimpan
+        const subscriptionModel = require('../models/subscriptionModel');
+
+        await subscriptionModel.recordUsage(userId);
 
         console.log('Caption berhasil dibuat dan disimpan.');
 
@@ -69,9 +78,13 @@ const buatCaption = async (req, res) => {
     }
 };
 
+// Menampilkan hasil caption milik pengguna
 const hasilCaption = async (req, res) => {
     try {
-        const hasil = await captionModel.getCaptionById(req.params.id);
+        const hasil = await captionModel.getCaptionById(
+            req.params.id,
+            req.session.userId
+        );
 
         if (!hasil) {
             return res.status(404).send(
@@ -90,9 +103,12 @@ const hasilCaption = async (req, res) => {
     }
 };
 
+// Menampilkan riwayat caption milik pengguna
 const riwayatCaption = async (req, res) => {
     try {
-        const riwayat = await captionModel.getAllCaption();
+        const riwayat = await captionModel.getAllCaption(
+            req.session.userId
+        );
 
         res.render('riwayat', { riwayat });
 
