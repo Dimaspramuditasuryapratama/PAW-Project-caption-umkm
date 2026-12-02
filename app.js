@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const express = require('express');
@@ -12,13 +13,6 @@ const captionRoutes = require('./routes/captionRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
-const port = 3000;
-const pool = require('./config/db');
-
-// Koneksi database PostgreSQL
-pool.query('SELECT NOW()')
-    .then(() => console.log('Koneksi database berhasil diuji.'))
-    .catch((error) => console.error('Koneksi database gagal:', error.message));
 
 // Konfigurasi EJS
 app.set('view engine', 'ejs');
@@ -34,7 +28,7 @@ app.use(logger);
 
 // Konfigurasi session
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'testing-secret',
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -60,7 +54,18 @@ app.use((req, res) => {
     res.status(404).send('Halaman tidak ditemukan.');
 });
 
-// Menjalankan server
-app.listen(port, () => {
-    console.log(`Server Caption Keripik Tempe berjalan di http://localhost:${port}`);
-});
+// Menjalankan server hanya ketika app.js dijalankan langsung
+if (require.main === module) {
+    const port = process.env.PORT || 3000;
+    const pool = require('./config/db');
+
+    pool.query('SELECT NOW()')
+        .then(() => console.log('Koneksi database berhasil diuji.'))
+        .catch((error) => console.error('Koneksi database gagal:', error.message));
+
+    app.listen(port, () => {
+        console.log(`Server Caption Keripik Tempe berjalan di http://localhost:${port}`);
+    });
+}
+
+module.exports = app;
